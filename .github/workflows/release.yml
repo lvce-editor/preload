@@ -45,10 +45,10 @@ jobs:
       fail-fast: true
       max-parallel: 1
       matrix:
-        os: [windows-2022, macos-14, ubuntu-24.04]
+        os: [windows-2022, macos-26, ubuntu-24.04]
     # Keep the matrix job name while using a supported macOS image.
     # GitHub retired macos-14 on 2026-11-02.
-    runs-on: ${{ matrix.os == 'macos-14' && 'macos-15' || matrix.os }}
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
